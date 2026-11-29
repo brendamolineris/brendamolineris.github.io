@@ -160,13 +160,26 @@ section{padding:94px 0}.center{text-align:center}.section-lead{max-width:670px;m
 @media (max-width:520px){
   .intro .hero-copy>h1{font-size:clamp(29px,7.3vw,38px);line-height:1.16;letter-spacing:-.038em}
 }
+
+/* Aviso de inscripción: visible al entrar, sin contador ni urgencia ficticia */
+/* Franja roja de inscripciones, inspirada en la landing original */
+.vip-urgency-banner{background:#c91d23;color:#fff;min-height:41px;display:flex;align-items:center;overflow:hidden;border:0;white-space:nowrap;position:relative;z-index:26;font:800 12px/1.3 "Manrope",sans-serif;letter-spacing:.105em}
+.vip-urgency-track{display:flex;align-items:center;gap:0;width:max-content;animation:vipTicker 38s linear infinite}
+.vip-urgency-copy{display:flex;align-items:center;gap:13px;flex-shrink:0;padding:0 28px}
+.vip-urgency-banner strong{font:inherit;letter-spacing:inherit}
+.vip-urgency-detail{color:#fff;font:inherit;letter-spacing:inherit}
+@keyframes vipTicker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:600px){.vip-urgency-banner{min-height:35px;font-size:10px;letter-spacing:.065em}.vip-urgency-copy{padding:0 18px;gap:10px}.vip-urgency-track{animation-duration:31s}}
+@media(prefers-reduced-motion:reduce){.vip-urgency-track{animation:none}}
 </style>
 <!-- Píxel existente Total Fit VIP -->
 <script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','1381162173938345');fbq('track','PageView');</script>
 </head>
 <body>
 <noscript><img height="1" width="1" src="https://www.facebook.com/tr?id=1381162173938345&amp;ev=PageView&amp;noscript=1" style="display:none" alt=""></noscript>
+<div class="vip-urgency-banner" role="note" aria-label="Últimos cupos para 2026. Inscripciones Total Fit VIP de 12 semanas"><div class="vip-urgency-track"><span class="vip-urgency-copy">🔥 <strong>ÚLTIMOS CUPOS PARA 2026</strong> 🔥 <span class="vip-urgency-detail">INSCRIPCIONES TOTAL FIT VIP · 12 SEMANAS</span></span><span class="vip-urgency-copy">🔥 <strong>ÚLTIMOS CUPOS PARA 2026</strong> 🔥 <span class="vip-urgency-detail">INSCRIPCIONES TOTAL FIT VIP · 12 SEMANAS</span></span><span class="vip-urgency-copy">🔥 <strong>ÚLTIMOS CUPOS PARA 2026</strong> 🔥 <span class="vip-urgency-detail">INSCRIPCIONES TOTAL FIT VIP · 12 SEMANAS</span></span><span class="vip-urgency-copy">🔥 <strong>ÚLTIMOS CUPOS PARA 2026</strong> 🔥 <span class="vip-urgency-detail">INSCRIPCIONES TOTAL FIT VIP · 12 SEMANAS</span></span></div></div>
 <header class="header"><div class="wrap"><a href="#inicio" class="brand">TOTAL FIT <span style="color:#f7ebd5">VIP</span></a><a href="https://brendamolineris.github.io/global/precios-usd.html" class="btn">QUIERO MI LUGAR ↗</a></div></header>
+
 <main>
 <section id="inicio" class="intro"><div class="wrap hero-grid">
  <div class="hero-copy"><span class="eyebrow">Coaching 100% online · 12 semanas · Brenda Molineris</span>
