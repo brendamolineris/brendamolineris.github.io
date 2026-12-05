@@ -158,6 +158,12 @@ summary{cursor:pointer;color:var(--ac);font-weight:600;margin-bottom:8px}
       </div>
     </details>
     <details style="margin-top:10px">
+      <summary>Eliminar alumna</summary>
+      <p class="mut">Borra a la alumna y TODOS sus datos (cargas, peso, medidas, cardio, rutinas y comentarios). No se puede deshacer. Si solo dejó de entrenar, mejor ponela en "De baja · bloqueada".</p>
+      <button class="peligro" id="borrarAlumnoBtn">Eliminar definitivamente</button>
+      <div class="mut" id="msgBorrarAlumno"></div>
+    </details>
+    <details style="margin-top:10px">
       <summary>Resetear PIN del alumno</summary>
       <p class="mut">Usalo si la alumna lo olvidó. Ponele un PIN nuevo de 4 números y avisale.</p>
       <div class="grid4">
@@ -534,6 +540,19 @@ $('repExport').onclick = async () => {
 };
 
 // ---------- ALUMNOS ----------
+$('borrarAlumnoBtn').onclick = async () => {
+  if (!alumnoSel) return;
+  const msg = $('msgBorrarAlumno');
+  const escrito = prompt(`Para borrar definitivamente a ${alumnoSel.nombre} y todos sus datos, escribí su nombre exactamente como aparece:`);
+  if (escrito === null) return;
+  if (escrito.trim() !== alumnoSel.nombre.trim()) { msg.textContent = 'El nombre no coincide. No se borró nada.'; return; }
+  try {
+    await rpc('entrenador_borrar_alumno', { p_alumno: alumnoSel.id });
+    alert(`${alumnoSel.nombre} fue eliminada.`);
+    location.reload();
+  } catch (e) { msg.textContent = 'Error: ' + e.message; }
+};
+
 $('rPinBtn').onclick = async () => {
   if (!alumnoSel) return;
   const nuevo = $('rPin').value.trim();
