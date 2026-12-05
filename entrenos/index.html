@@ -43,9 +43,11 @@ summary{cursor:pointer;color:var(--ac);font-weight:600;margin-bottom:8px}
 }
 #reporte{display:none}
 @media print{
-  body>*{display:none !important}
+  /* #reporte está dentro de #app: se oculta todo con visibility para que el informe igual se vea */
+  body *{visibility:hidden !important}
   body{background:#fff !important}
-  #reporte{display:block !important;color:#000;background:#fff;font-size:12pt}
+  #reporte, #reporte *{visibility:visible !important}
+  #reporte{display:block !important;position:absolute;left:0;top:0;width:100%;padding:16px;box-sizing:border-box;color:#000;background:#fff;font-size:12pt}
   #reporte *{color:#000 !important}
   #reporte polyline{stroke:#000 !important}
   #reporte circle{fill:#000 !important}
