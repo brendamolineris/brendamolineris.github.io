@@ -43,9 +43,11 @@ summary{cursor:pointer;color:var(--ac);font-weight:600;margin-bottom:8px}
 }
 #reporte{display:none}
 @media print{
-  body>*{display:none !important}
+  /* #reporte está dentro de #app: se oculta todo con visibility para que el informe igual se vea */
+  body *{visibility:hidden !important}
   body{background:#fff !important}
-  #reporte{display:block !important;color:#000;background:#fff;font-size:12pt}
+  #reporte, #reporte *{visibility:visible !important}
+  #reporte{display:block !important;position:absolute;left:0;top:0;width:100%;padding:16px;box-sizing:border-box;color:#000;background:#fff;font-size:12pt}
   #reporte *{color:#000 !important}
   #reporte polyline{stroke:#000 !important}
   #reporte circle{fill:#000 !important}
@@ -98,8 +100,28 @@ summary{cursor:pointer;color:var(--ac);font-weight:600;margin-bottom:8px}
     <button class="sec" id="cGuardar">Guardar objetivo</button>
     <div class="mut" id="msgCardio"></div>
     <details style="margin-top:10px" open>
-      <summary>Peso corporal</summary>
+      <summary>Peso y medidas</summary>
+      <div class="grid4">
+        <input id="mFecha" type="date" title="Fecha de la medición">
+        <input id="mPeso" type="number" step="0.1" placeholder="Peso (kg)">
+      </div>
+      <div class="grid4">
+        <input id="mCintura" type="number" step="0.5" placeholder="Cintura (cm)">
+        <input id="mCadera" type="number" step="0.5" placeholder="Cadera (cm)">
+      </div>
+      <input id="mBrazo" type="number" step="0.5" placeholder="Brazo (cm)">
+      <button class="sec" id="mGuardar">Guardar medición</button>
+      <div class="mut" id="msgMed"></div>
       <div id="listaPeso"></div>
+      <div id="listaMedidas"></div>
+    </details>
+    <details style="margin-top:10px" open>
+      <summary>Cardio registrado</summary>
+      <div class="grid4">
+        <input id="cardioMes" type="month" title="Mes">
+        <button class="sec" id="cardioVer">Ver este mes</button>
+      </div>
+      <div id="listaCardio"></div>
     </details>
     <details style="margin-top:10px" open>
       <summary>Datos de la alumna</summary>
@@ -301,6 +323,8 @@ async function iniciar() {
   $('app').classList.remove('hidden');
   $('planMes').value = mesActualStr();
   $('cargasMes').value = mesActualStr();
+  $('cardioMes').value = mesActualStr();
+  $('mFecha').value = new Date().toLocaleDateString('sv-SE');
   await cargarTodo();
   await cargarHoy();
 }
@@ -552,13 +576,57 @@ $('estadoAl').onchange = async () => {
 };
 
 async function cargarPesoPanel() {
-  const l = $('listaPeso');
-  l.replaceChildren();
+  const l = $('listaPeso'), lm = $('listaMedidas');
+  l.replaceChildren(); lm.replaceChildren();
   if (!alumnoSel) return;
   const datos = await rpc('entrenador_listar_peso', { p_alumno: alumnoSel.id });
-  if (!datos.length) { l.append(el('div', { className: 'mut', textContent: 'Todavía no hay pesos registrados.' })); return; }
-  l.append(svgLinea([...datos].reverse()));
-  datos.forEach(p => l.append(el('div', { className: 'item', textContent: `${p.fecha} · ${p.peso} kg` })));
+  const medidas = await rpc('entrenador_listar_medidas', { p_alumno: alumnoSel.id });
+  if (datos.length >= 2) l.append(svgLinea([...datos].reverse()));
+
+  // une peso y medidas por fecha en una sola lista
+  const porFecha = {};
+  datos.forEach(p => { porFecha[p.fecha] = { ...(porFecha[p.fecha] || {}), fecha: p.fecha, peso: p.peso }; });
+  medidas.forEach(m => { porFecha[m.fecha] = { ...(porFecha[m.fecha] || {}), fecha: m.fecha, cintura: m.cintura_cm, cadera: m.cadera_cm, brazo: m.brazo_cm }; });
+  const filas = Object.values(porFecha).sort((a, b) => b.fecha.localeCompare(a.fecha));
+  if (!filas.length) { lm.append(el('div', { className: 'mut', textContent: 'Todavía no hay mediciones.' })); return; }
+  const v = x => x ?? '-';
+  filas.forEach(f => lm.append(el('div', { className: 'item', textContent: `${f.fecha} · peso ${v(f.peso)} kg · cintura ${v(f.cintura)} · cadera ${v(f.cadera)} · brazo ${v(f.brazo)} cm` })));
+}
+
+$('mGuardar').onclick = async () => {
+  if (!alumnoSel) return;
+  const n = id => { const x = $(id).value; return x === '' ? null : Number(x); };
+  const valores = { peso: n('mPeso'), cintura: n('mCintura'), cadera: n('mCadera'), brazo: n('mBrazo') };
+  if (Object.values(valores).every(x => x === null)) { $('msgMed').textContent = 'Cargá al menos un dato'; return; }
+  try {
+    await rpc('entrenador_guardar_medidas', {
+      p_alumno: alumnoSel.id,
+      p_fecha: $('mFecha').value || new Date().toLocaleDateString('sv-SE'),
+      p_peso: valores.peso, p_cintura: valores.cintura, p_cadera: valores.cadera, p_brazo: valores.brazo
+    });
+    ['mPeso', 'mCintura', 'mCadera', 'mBrazo'].forEach(id => $(id).value = '');
+    $('msgMed').textContent = 'Medición guardada';
+    await cargarPesoPanel();
+  } catch (e) { $('msgMed').textContent = 'Error: ' + e.message; }
+};
+
+// ---------- CARDIO REGISTRADO ----------
+$('cardioVer').onclick = verCardio;
+async function verCardio() {
+  const l = $('listaCardio');
+  l.replaceChildren();
+  if (!alumnoSel) return;
+  const m = $('cardioMes').value || mesActualStr();
+  const [y, mm] = m.split('-').map(Number);
+  const desde = `${m}-01`;
+  const hasta = new Date(y, mm, 0).toLocaleDateString('sv-SE');
+  try {
+    const regs = await rpc('entrenador_listar_cardio', { p_alumno: alumnoSel.id, p_desde: desde, p_hasta: hasta });
+    if (!regs.length) { l.append(el('div', { className: 'mut', textContent: 'No hay cardio registrado en ese mes.' })); return; }
+    const total = regs.reduce((s, r) => s + Number(r.minutos || 0), 0);
+    l.append(el('div', { className: 'mut', textContent: `${regs.length} sesiones · ${total} min en total` }));
+    regs.forEach(r => l.append(el('div', { className: 'item', textContent: `${r.fecha} · ${r.minutos} min${r.nota ? ' · ' + r.nota : ''}` })));
+  } catch (e) { l.textContent = 'Error: ' + e.message; }
 }
 
 $('cGuardar').onclick = async () => {
@@ -583,6 +651,7 @@ function renderAlumnos() {
     await renderRutinas();
     await cargarPlanes();
     await cargarHoy();
+    await verCardio();
   };
   $('nomAlumno').textContent = alumnoSel ? alumnoSel.nombre : '—';
   $('nomPlan').textContent = alumnoSel ? alumnoSel.nombre : '—';
