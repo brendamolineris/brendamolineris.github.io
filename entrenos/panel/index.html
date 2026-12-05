@@ -918,7 +918,14 @@ async function renderEditor() {
       await rpc('entrenador_guardar_notas_coach', { p_dia: d.id, p_texto: notaDia.value });
       alert('Nota guardada');
     }});
-    box.append(el('h3', { textContent: `Día ${d.numero}` }), cabDia, notaDia, guardarNota);
+    const borrarDia = el('button', { className: 'peligro', textContent: 'Eliminar este día', onclick: async () => {
+      if (!confirm(`¿Eliminar el Día ${d.numero} con todos sus ejercicios?`)) return;
+      try {
+        await rpc('entrenador_borrar_dia', { p_dia: d.id });
+        renderEditor();
+      } catch (e) { alert('Error: ' + e.message); }
+    }});
+    box.append(el('h3', { textContent: `Día ${d.numero}` }), cabDia, notaDia, guardarNota, borrarDia);
 
     d.ejercicios.forEach((ex, i) => {
       const fila = el('div', { className: 'lineaEj' });
