@@ -183,6 +183,19 @@ section{padding:94px 0}.center{text-align:center}.section-lead{max-width:670px;m
 .vip-price-options p,.pricing-card .vip-price-note{font-size:14px;margin:8px auto 0}
 @media(max-width:560px){.vip-price-options{grid-template-columns:1fr}}
 </style>
+<style>
+#programa{padding-bottom:28px}
+#inscripcion{padding-top:28px}
+@media(max-width:800px){#programa{padding-bottom:18px}#inscripcion{padding-top:18px}}
+</style>
+<style>
+.vip-mobile-cta{display:none}
+@media(max-width:800px){
+ body{padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+ .vip-mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:11px 19px calc(11px + env(safe-area-inset-bottom,0px));background:rgba(11,10,9,.97);border-top:1px solid #51432c;box-shadow:0 -5px 24px #0005;backdrop-filter:blur(12px)}
+ .vip-mobile-cta .btn{width:100%;max-width:520px;min-height:50px;text-align:center;font-size:12px}
+}
+</style>
 </head>
 <body>
 <noscript><img height="1" width="1" src="https://www.facebook.com/tr?id=1381162173938345&amp;ev=PageView&amp;noscript=1" style="display:none" alt=""></noscript>
@@ -282,12 +295,6 @@ section{padding:94px 0}.center{text-align:center}.section-lead{max-width:670px;m
         <li><strong>Corrección de técnica:</strong> me enviás videos de tus ejercicios.</li>
       </ul>
     </article>
-  </div>
-  <div class="vip-inclusion-footer">
-    <div><span class="eyebrow">Un programa, todo incluido</span>
-      <h3>Entrenamiento + alimentación + mentalidad + seguimiento 1:1.</h3>
-      <p>Durante 12 semanas tenés una planificación que evoluciona con vos y acompañamiento para llevarla adelante.</p>
-    </div>
   </div>
 </div></section>
 <section class="pricing" id="inscripcion" aria-labelledby="vip-price-heading">
@@ -433,4 +440,5 @@ section{padding:94px 0}.center{text-align:center}.section-lead{max-width:670px;m
 })();
 </script>
 
+<div class="vip-mobile-cta"><a class="btn" href="https://brendamolineris.github.io/global/precios-usd.html">VER PRECIOS E INSCRIBIRME</a></div>
 </body></html>
