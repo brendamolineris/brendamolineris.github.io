@@ -478,7 +478,23 @@ fbq('track', 'PageView');
 @media(max-width:650px){#galeria .gal-slot{flex-basis:88%;height:330px}}
 .gallery-hint{text-align:center;color:var(--muted);font-size:.85rem;margin:12px 0 0}.gallery-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:15px}.gallery-controls button{background:#171614;border:1px solid var(--gold);border-radius:50%;color:var(--gold-soft);width:44px;height:44px;font-size:21px;cursor:pointer}.gallery-controls button:disabled{opacity:.35;cursor:default}.gallery-controls span{font-size:.85rem;color:var(--muted)}
 .payment-expand 
-</style></head>
+</style>
+<style>
+/* RESET: contraste claro solo en identificación y oferta */
+#para-vos, #pagar {
+  --text:#242019; --muted:#615a50; --gold-soft:#886323;
+  --card:#f7f3eb; --line:#ded6c8;
+  background:#fff; color:var(--text); border-color:var(--line);
+}
+#para-vos li::before, #pagar .checkout-summary li::before {color:#987027;}
+#para-vos em, #pagar em {color:#886323;}
+#pagar .checkout-summary {background:#f7f3eb; border-color:#c9a24a;}
+#pagar .checkout-summary .summary-price .price {color:#886323; text-shadow:none;}
+#pagar .checkout-summary .summary-price .urgency-chip {background:#efe5cf; border-color:#d8c498; color:#75551e;}
+#pagar .btn-gold {background:#c9a24a;color:#0b0b0b;}
+#pagar .btn-gold:hover {background:#e3c57a;}
+</style>
+</head>
 <body>
 <noscript><img alt="" height="1" src="https://www.facebook.com/tr?id=1381162173938345&amp;ev=PageView&amp;noscript=1" style="display:none" width="1"/></noscript>
 <header>
